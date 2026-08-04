@@ -216,13 +216,15 @@ body {
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    gap: 20px;
+    gap: 15px;
+    min-width: 0;
 }
 
 .logo {
     flex: 0 0 auto;
     display: flex;
     align-items: center;
+    min-width: 0;
 }
 
 .logo-img {
@@ -247,6 +249,7 @@ body {
     justify-content: center;
     flex: 1 1 auto;
     gap: 0;
+    min-width: 0;
 }
 
 .nav a {
@@ -261,6 +264,7 @@ body {
     font-family: inherit;
     letter-spacing: 0.01em;
     position: relative;
+    white-space: nowrap;
 }
 
 .nav a:first-child {
@@ -293,13 +297,14 @@ body {
     align-items: center;
     margin-left: 0;
     flex: 0 0 auto;
+    min-width: 0;
 }
 
 .search-box input {
     padding: 8px 12px;
     border: 1px solid #a3b8cc;
     border-radius: 4px 0 0 4px;
-    width: 130px;
+    width: 110px;
     font-size: 16px;
     background: #ffffff;
     font-family: inherit;
@@ -1013,6 +1018,32 @@ body {
 
 /* 响应式设计 - 媒体查询 */
 
+/* 笔记本屏幕 (1025px 到 1440px) */
+@media (min-width: 1025px) and (max-width: 1440px) {
+    .header, .main-content, .footer {
+        width: 62%;
+    }
+    
+    .logo-img {
+        height: 52px;
+    }
+    
+    .nav a {
+        font-size: 18px;
+        padding: 6px 10px;
+    }
+    
+    .search-box input {
+        width: 100px;
+        font-size: 14px;
+    }
+    
+    .search-box button {
+        font-size: 14px;
+        padding: 0 12px;
+    }
+}
+
 /* 平板设备 (768px 到 1024px) */
 @media (max-width: 1024px) {
     /* 调整布局宽度 */
@@ -1031,11 +1062,17 @@ body {
     
     .nav a {
         font-size: 16px;
-        padding: 5px 12px;
+        padding: 5px 10px;
     }
     
-    .search-box input, .search-box button {
-        font-size: 16px;
+    .search-box input {
+        width: 90px;
+        font-size: 14px;
+    }
+    
+    .search-box button {
+        font-size: 14px;
+        padding: 0 10px;
     }
     
     .slogan {
