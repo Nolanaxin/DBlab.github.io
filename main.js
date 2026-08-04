@@ -347,10 +347,14 @@ function initSearchFunctionality() {
     // 显示搜索结果（直接定位到第一个匹配项）
     function displaySearchResults(results, contentType, keyword, selector) {
         if (results.length > 0) {
-            // 直接滚动到第一个匹配项
-            const firstMatch = document.querySelectorAll(selector)[results[0] - 1];
-            if (firstMatch) {
-                firstMatch.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const firstHighlight = document.querySelector('.search-highlight');
+            const target = firstHighlight || document.querySelectorAll(selector)[results[0] - 1];
+            if (target) {
+                const header = document.querySelector('.header');
+                const headerHeight = header ? header.offsetHeight : 0;
+                const rect = target.getBoundingClientRect();
+                const targetY = window.pageYOffset + rect.top - headerHeight - 20;
+                window.scrollTo({ top: targetY, behavior: 'smooth' });
             }
         }
     }
